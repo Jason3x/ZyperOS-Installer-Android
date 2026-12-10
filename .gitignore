@@ -136,3 +136,4 @@ vendor/
 .bundle/
 .env
 .omp/
+!gradle/wrapper/gradle-wrapper.jar
