@@ -156,7 +156,13 @@ class ZyperHomeActivity : ComponentActivity() {
             UpdateRegistry.clear()
         }
         ZyperOptions.verifyAfterWrite = s.verify
-        val uri = FileProvider.getUriForFile(this, packageName + ZyperConfig.FILE_PROVIDER_SUFFIX, image.file)
+        CardHold.release()
+        val uri = if (image.xz != null) {
+            // .xz : début de l'image en clair + reste décompressé à la volée
+            ImageProvider.serve(this, ImageProvider.Served(image.xz, image.file, image.file.length(), image.totalSize, image.file.name))
+        } else {
+            FileProvider.getUriForFile(this, packageName + ZyperConfig.FILE_PROVIDER_SUFFIX, image.file)
+        }
         val intent = Intent(Intent.ACTION_VIEW)
             .setClass(this, MainActivity::class.java)
             .setData(uri)
@@ -183,6 +189,8 @@ class ZyperHomeActivity : ComponentActivity() {
         val injectFailed = s.prepared != null && !s.closedInjected && !s.fetching && !s.closedBusy &&
             (s.cardConsole ?: s.handheld)?.needsClosedFiles == true && s.error != null
         LaunchedEffect(injectFailed) { if (injectFailed) open = true }
+        // Ouvrir la carte depuis Android (partition à choisir) demande que le lecteur ne soit plus réservé
+        LaunchedEffect(open) { if (open) CardHold.release() }
         Box(
             Modifier
                 .fillMaxSize()
@@ -492,7 +500,7 @@ class ZyperHomeActivity : ComponentActivity() {
                     Icon(Icons.Filled.Check, null, tint = Brand.Green, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Body(
-                        stringResource(R.string.zy_prepared, p.file.name, p.file.length() / (1024 * 1024), check, p.origin)
+                        stringResource(R.string.zy_prepared, p.file.name, p.totalSize / (1024 * 1024), check, p.origin)
                     )
                 }
                 // Image déjà prête (écriture annulée ou échouée) : on peut relancer sans retélécharger

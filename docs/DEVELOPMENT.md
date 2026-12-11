@@ -80,7 +80,7 @@ Android Studio (AGP 9.1.0), then `./gradlew assembleFossDebug` — the APK is co
 `.github/workflows/build.yml` builds the APK straight from the repository:
 
 - every push or pull request: the APK is in the run's *Artifacts*;
-- pushing a tag (`git tag v0.1.0 && git push origin v0.1.0`): the APK `ZyperOSInstaller.apk` and its SHA-256 are attached to a GitHub release.
+- pushing a tag (`git tag v1.0.0 && git push origin v1.0.0`): the APK `ZyperOSInstaller.apk` and its SHA-256 are attached to a GitHub release.
 
 Optional, to keep the same signing key for every version (so updates install over the previous one):
 

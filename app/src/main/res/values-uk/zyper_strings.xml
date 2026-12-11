@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Запис завершено. Якщо телефон знову змонтує картку, вийміть її через сповіщення або налаштування сховища, а потім дістаньте.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Налаштування сховища</string>
+    <string name="zy_safe_remove_held">Картку записано, а застосунок утримує пристрій читання, щоб телефон не змонтував її знову. Тепер картку можна дістати.</string>
 </resources>

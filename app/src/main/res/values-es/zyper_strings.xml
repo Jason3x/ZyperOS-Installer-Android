@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">La escritura ha terminado. Si el teléfono vuelve a montar la tarjeta, expúlsela desde la notificación o los ajustes de almacenamiento y luego retírela.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Ajustes de almacenamiento</string>
+    <string name="zy_safe_remove_held">La tarjeta está escrita y vaciada, y la app mantiene el lector para que el teléfono no la monte de nuevo. Ya puede retirarla.</string>
 </resources>

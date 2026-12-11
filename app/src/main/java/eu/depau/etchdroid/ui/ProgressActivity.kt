@@ -17,6 +17,7 @@ import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import io.github.jason3x.zyperflasher.CardHold
 import io.github.jason3x.zyperflasher.ZyperHomeActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -307,19 +308,35 @@ class ProgressActivity : ActivityBase() {
                         TelemetryTraced("success_screen") {
                             SuccessView(isFirmware = rememberIsUf2(appState.sourceUri))
                         }
-                        // Écriture terminée et lecteur USB libéré par le service : retrait sans risque
+                        // Écriture terminée : on réserve le lecteur pour qu'Android ne remonte pas la carte
                         var showSafe by rememberSaveable { mutableStateOf(true) }
-                        if (showSafe) {
+                        var held by remember { mutableStateOf<Boolean?>(null) }
+                        LaunchedEffect(Unit) {
+                            var ok = false
+                            repeat(3) {
+                                if (!ok) {
+                                    kotlinx.coroutines.delay(2500) // le service libère le lecteur, Android scanne la carte
+                                    ok = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                                        CardHold.acquire(applicationContext)
+                                    }
+                                }
+                            }
+                            held = ok
+                        }
+                        if (showSafe && held != null) {
+                            val ok = held == true
                             AlertDialog(
                                 onDismissRequest = { showSafe = false },
                                 title = { Text(stringResource(R.string.zy_safe_remove_title)) },
-                                text = { Text(stringResource(R.string.zy_safe_remove_msg)) },
+                                text = {
+                                    Text(stringResource(if (ok) R.string.zy_safe_remove_held else R.string.zy_safe_remove_msg))
+                                },
                                 confirmButton = {
                                     TextButton(onClick = { showSafe = false }) {
                                         Text(stringResource(R.string.zy_safe_remove_ok))
                                     }
                                 },
-                                dismissButton = {
+                                dismissButton = if (ok) null else ({
                                     TextButton(onClick = {
                                         try {
                                             startActivity(Intent(android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS))
@@ -329,7 +346,7 @@ class ProgressActivity : ActivityBase() {
                                     }) {
                                         Text(stringResource(R.string.zy_safe_remove_storage))
                                     }
-                                },
+                                }),
                             )
                         }
                     }

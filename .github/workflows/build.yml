@@ -38,7 +38,9 @@ jobs:
           fi
 
       - name: Build
-        run: ./gradlew --no-daemon assembleFossDebug
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleFossDebug
 
       - name: Name the APK
         run: |

@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Das Schreiben ist abgeschlossen. Wenn das Telefon die Karte erneut einbindet, werfen Sie sie über die Benachrichtigung oder die Speichereinstellungen aus und entfernen Sie sie dann.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Speichereinstellungen</string>
+    <string name="zy_safe_remove_held">Die Karte ist geschrieben, und die App hält das Lesegerät, damit das Telefon sie nicht erneut einbindet. Sie können die Karte jetzt entfernen.</string>
 </resources>

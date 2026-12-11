@@ -15,7 +15,9 @@ Pas besoin d'ordinateur — juste un lecteur de carte USB.
 ## ✨ Fonctionnalités
 
 - 🎮 **Quatre consoles** — GKD Pixel 2, R36S, TrimUI Brick et TrimUI Smart Pro
-- ⬇️ **Dernière version, vérifiée** — l'image vient de GitHub, elle est décompressée pendant le téléchargement et son SHA-256 est contrôlé dans la même passe
+- ⬇️ **Dernière version, vérifiée** — l'image vient de GitHub et son SHA-256 est contrôlé
+- 📦 **Image décompressée à la volée** — le `.xz` est décompressé pendant l'écriture : le téléphone ne stocke jamais l'image complète de plus de 1 Go
+- 🔌 **Lecteur gardé après l'écriture** — le téléphone ne remonte pas la carte, vous pouvez la retirer sans risque
 - 💾 **Effacer et installer** — écrit toute l'image en USB (OTG), sans root
 - 🔄 **Mettre à jour la carte** — réécrit seulement la partie système et conserve vos jeux, votre musique et vos sauvegardes *(expérimental)*
 - 🛡️ **Contrôle de la carte avant d'écrire** — mauvaises partitions ou mauvaise console ? Rien n'est écrit

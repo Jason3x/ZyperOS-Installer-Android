@@ -35,7 +35,12 @@ data class ReleaseInfo(val tag: String, val assets: List<ReleaseAsset>) {
 }
 
 /** [verified] : true = SHA-256 OK, false = n'a pas pu être vérifié (pas de SHA256SUMS / fichier local). */
-data class PreparedImage(val file: File, val verified: Boolean, val origin: String)
+/**
+ * [file] : l'image prête à écrire, ou, pour une image .xz, son DÉBUT en clair (partition de démarrage)
+ * pendant que [xz] garde l'archive : le reste est décompressé à la volée à l'écriture ([ImageProvider]).
+ * [totalSize] : taille de l'image complète décompressée.
+ */
+data class PreparedImage(val file: File, val verified: Boolean, val origin: String, val xz: File? = null, val totalSize: Long = file.length())
 
 enum class Stage { DOWNLOAD, VERIFY, EXTRACT }
 
@@ -151,12 +156,29 @@ object ImageRepository {
         }
 
         if (asset.name.endsWith(".xz", ignoreCase = true)) {
-            // Comme l'installeur PC : on décompresse pendant le téléchargement (une seule étape, pas de copie .xz sur le disque)
-            val out = File(imagesDir(context), outputName(asset.name, nameSuffix))
-            downloadAndExtractXz(context, asset, expected, out, progress)
+            // Le .xz est téléchargé et vérifié, mais PAS décompressé sur le téléphone : seul le début de
+            // l'image (partition de démarrage, ~70-85 Mo) est mis en clair pour y écrire la dalle et les
+            // fichiers fermés. Le reste est décompressé à la volée pendant l'écriture (ImageProvider).
+            val xz = File(File(workDir(context), "dl"), safeName(asset.name))
+            download(context, asset.url, xz, asset.size, progress)
+            if (expected != null) {
+                val actual = sha256(xz, progress)
+                if (!actual.equals(expected, ignoreCase = true)) {
+                    xz.delete()
+                    throw IOException(context.getString(R.string.zy_err_checksum, asset.name))
+                }
+            }
+            val head = File(imagesDir(context), outputName(asset.name, nameSuffix))
+            val total = try {
+                extractHead(xz, head, progress)
+            } catch (e: IOException) {
+                head.delete()
+                throw IOException(context.getString(R.string.zy_err_extract, e.message ?: ""), e)
+            }
             return@withContext PreparedImage(
-                out, expected != null,
-                context.getString(R.string.zy_origin_release, ZyperConfig.RELEASES_REPO, asset.name)
+                head, expected != null,
+                context.getString(R.string.zy_origin_release, ZyperConfig.RELEASES_REPO, asset.name),
+                xz = xz, totalSize = total
             )
         }
 
@@ -175,6 +197,40 @@ object ImageRepository {
         FileInputStream(archive).use { extract(context, it, asset.name, archive.length(), out, progress) }
         archive.delete()
         PreparedImage(out, verified, context.getString(R.string.zy_origin_release, ZyperConfig.RELEASES_REPO, asset.name))
+    }
+
+    /**
+     * Met en clair le début de l'image du .xz [xz] dans [head] : jusqu'à la fin de la première partition
+     * (MBR ou GPT). Renvoie la taille de l'image complète, lue dans l'index du .xz.
+     */
+    private fun extractHead(xz: File, head: File, progress: ProgressCallback): Long {
+        val total = org.tukaani.xz.SeekableXZInputStream(org.tukaani.xz.SeekableFileInputStream(xz)).use { it.length() }
+        head.parentFile?.mkdirs()
+        XZInputStream(BufferedInputStream(FileInputStream(xz), 1 shl 16)).use { input ->
+            val first = ByteArray(128 * 1024)
+            var got = 0
+            while (got < first.size) {
+                val n = input.read(first, got, first.size - got)
+                if (n < 0) throw IOException("The image is too short")
+                got += n
+            }
+            val end = try { ImageBootEditor.firstPartitionEnd(first) } catch (e: IOException) { throw IOException(e.message, e) }
+            if (end < first.size || end > 512L * 1024 * 1024 || end > total) throw IOException("Unexpected boot partition size ($end)")
+            FileOutputStream(head).use { out ->
+                out.write(first)
+                var left = end - first.size
+                val buf = ByteArray(BUF)
+                while (left > 0) {
+                    val n = input.read(buf, 0, minOf(buf.size.toLong(), left).toInt())
+                    if (n < 0) throw IOException("The image is too short")
+                    out.write(buf, 0, n)
+                    left -= n
+                    progress(Stage.EXTRACT, end - left, end)
+                }
+                out.fd.sync()
+            }
+        }
+        return total
     }
 
     /**

@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">写入已完成。如果手机重新挂载了存储卡，请先在通知或存储设置中弹出，再取出。</string>
     <string name="zy_safe_remove_ok">确定</string>
     <string name="zy_safe_remove_storage">存储设置</string>
+    <string name="zy_safe_remove_held">卡已写入完成，应用会占用读卡器，手机不会再次挂载。现在可以取出存储卡。</string>
 </resources>

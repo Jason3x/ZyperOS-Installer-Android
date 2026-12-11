@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Запись завершена. Если телефон снова смонтирует карту, извлеките её через уведомление или настройки хранилища, затем достаньте.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Настройки хранилища</string>
+    <string name="zy_safe_remove_held">Карта записана, приложение удерживает устройство чтения, чтобы телефон не смонтировал её снова. Теперь карту можно достать.</string>
 </resources>

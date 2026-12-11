@@ -108,6 +108,30 @@ public final class ImageBootEditor {
 
     // ------------------------------------------------------------------------------------------
 
+    /**
+     * Fin (en octets, exclue) de la première partition, lue dans les [head] premiers octets de l'image
+     * (au moins 64 Kio : MBR + table GPT). Sert à savoir combien d'octets du début de l'image
+     * il faut garder en clair pour y écrire sans rien décompresser d'autre.
+     */
+    public static long firstPartitionEnd(byte[] head) throws EditException {
+        if (head.length < 1024 || (head[510] & 0xff) != 0x55 || (head[511] & 0xff) != 0xAA) throw new EditException("no partition table");
+        if ((head[446 + 4] & 0xff) == 0xEE) {
+            if (!"EFI PART".equals(new String(head, 512, 8, StandardCharsets.US_ASCII))) throw new EditException("bad GPT");
+            long entriesLba = u64(head, 512 + 72);
+            int entrySize = (int) u32(head, 512 + 84);
+            long at = entriesLba * 512;
+            if (entrySize < 48 || at + entrySize > head.length) throw new EditException("GPT entries out of range");
+            long first = u64(head, (int) at + 32), last = u64(head, (int) at + 40);
+            if (first == 0 || last < first) throw new EditException("empty GPT");
+            return (last + 1) * 512;
+        }
+        for (int i = 0; i < 4; i++) {
+            int o = 446 + 16 * i;
+            if ((head[o + 4] & 0xff) != 0 && u32(head, o + 8) != 0) return (u32(head, o + 8) + u32(head, o + 12)) * 512;
+        }
+        throw new EditException("no partition");
+    }
+
     private static final class Fat {
         final RandomAccessFile f;
         long partStart;       // octets

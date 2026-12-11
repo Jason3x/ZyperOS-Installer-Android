@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">La scrittura è terminata. Se il telefono rimonta la scheda, espellila dalla notifica o dalle impostazioni di archiviazione, poi rimuovila.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Impostazioni archiviazione</string>
+    <string name="zy_safe_remove_held">La scheda è scritta e svuotata, e l\'app tiene il lettore così il telefono non la rimonta. Ora puoi rimuoverla.</string>
 </resources>

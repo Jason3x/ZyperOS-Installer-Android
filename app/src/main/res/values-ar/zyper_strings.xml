@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">انتهت الكتابة. إذا أعاد الهاتف تركيب البطاقة، فأخرجها من الإشعار أو إعدادات التخزين ثم أزلها.</string>
     <string name="zy_safe_remove_ok">حسنًا</string>
     <string name="zy_safe_remove_storage">إعدادات التخزين</string>
+    <string name="zy_safe_remove_held">تمت كتابة البطاقة وتفريغها، ويحتفظ التطبيق بالقارئ كي لا يعيد الهاتف تركيبها. يمكنك إزالتها الآن.</string>
 </resources>

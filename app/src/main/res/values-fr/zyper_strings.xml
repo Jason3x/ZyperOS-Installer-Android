@@ -110,4 +110,5 @@
     <string name="zy_safe_remove_msg">L\'écriture est terminée. Si le téléphone remonte la carte, éjectez-la depuis la notification ou les réglages de stockage, puis retirez-la.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Réglages de stockage</string>
+    <string name="zy_safe_remove_held">La carte est écrite et vidée, et l\'appli garde le lecteur pour que le téléphone ne la remonte pas. Vous pouvez la retirer maintenant.</string>
 </resources>

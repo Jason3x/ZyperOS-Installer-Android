@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Zapis zakończony. Jeśli telefon ponownie zamontuje kartę, wysuń ją z powiadomienia lub ustawień pamięci, a potem wyjmij.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Ustawienia pamięci</string>
+    <string name="zy_safe_remove_held">Karta jest zapisana, a aplikacja trzyma czytnik, więc telefon nie zamontuje jej ponownie. Możesz ją teraz wyjąć.</string>
 </resources>

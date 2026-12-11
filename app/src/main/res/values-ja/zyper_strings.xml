@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">書き込みは完了しました。スマホがカードを再マウントした場合は、通知またはストレージ設定から取り出してから抜いてください。</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">ストレージ設定</string>
+    <string name="zy_safe_remove_held">カードの書き込みは完了しています。スマホが再マウントしないよう、アプリがリーダーを保持しています。今すぐ取り外せます。</string>
 </resources>

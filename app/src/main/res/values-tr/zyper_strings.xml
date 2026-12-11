@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Yazma bitti. Telefon kartı yeniden bağlarsa bildirimden veya depolama ayarlarından çıkarın, sonra kartı çekin.</string>
     <string name="zy_safe_remove_ok">Tamam</string>
     <string name="zy_safe_remove_storage">Depolama ayarları</string>
+    <string name="zy_safe_remove_held">Kart yazıldı ve boşaltıldı; telefon yeniden bağlamasın diye uygulama okuyucuyu tutuyor. Kartı şimdi çıkarabilirsiniz.</string>
 </resources>

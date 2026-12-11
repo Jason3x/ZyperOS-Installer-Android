@@ -91,4 +91,5 @@
     <string name="zy_safe_remove_msg">Het schrijven is klaar. Koppelt de telefoon de kaart opnieuw aan, werp hem dan uit via de melding of de opslaginstellingen en verwijder hem daarna.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Opslaginstellingen</string>
+    <string name="zy_safe_remove_held">De kaart is geschreven en leeggemaakt en de app houdt de lezer vast zodat de telefoon hem niet opnieuw koppelt. U kunt de kaart nu verwijderen.</string>
 </resources>

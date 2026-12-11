@@ -110,4 +110,5 @@
     <string name="zy_safe_remove_msg">Writing is finished. If your phone mounts the card again, eject it from the notification or the storage settings, then remove it.</string>
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Storage settings</string>
+    <string name="zy_safe_remove_held">The card is written and flushed, and the app keeps the reader so the phone does not mount it again. You can remove the card now.</string>
 </resources>

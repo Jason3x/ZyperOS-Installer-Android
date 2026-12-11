@@ -23,6 +23,8 @@ No computer needed — just a USB card reader.
 - 🖥️ **R36S board and screen** — pick your board before flashing: the setting is written into the image itself, so the card never has to be mounted. You can still change it later without flashing again
 - ✅ **Optional card check** — read the card back after writing to catch a faulty card or reader (on by default, can be switched off)
 - 👆 **Few taps** — *Download and write to the card* does it all in one go
+- 📦 **Compressed image written on the fly** — the `.xz` is checked then unpacked while writing, so the phone never stores the full 1 GB image
+- 🔌 **Reader kept after writing** — the phone does not mount the card again, so you can pull it out safely
 - 🧩 **Brick and Smart Pro closed files** — GPU and Wi-Fi files fetched from where they are published, checked one by one and written into the image before flashing, so nothing to do afterwards
 - 🧹 **Self-cleaning cache** — the decompressed image is deleted after a successful flash (and leftovers older than 12 h at launch)
 - 🌍 **16 languages** — follows your phone's language
