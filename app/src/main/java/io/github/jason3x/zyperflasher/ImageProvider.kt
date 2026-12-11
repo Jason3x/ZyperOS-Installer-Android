@@ -74,24 +74,15 @@ class ImageProvider : ContentProvider() {
         var thread: Thread? = null
     }
 
-    private val lock = Any()
-    private var running: Job? = null
-
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
         if (mode != "r") throw FileNotFoundException("Read only")
         val s = current()
         val (read, write) = ParcelFileDescriptor.createReliablePipe()
         val job = Job(write)
-        val previous = synchronized(lock) { running.also { running = job } }
+        // Chaque ouverture a son propre flux, indépendant : l'écran de progression lit aussi le début
+        // de l'image (test UF2) pendant que le service écrit. Les lecteurs courts ferment leur côté
+        // pendant l'envoi du début en clair, avant toute décompression : ça ne coûte presque rien.
         job.thread = Thread({
-            // Une nouvelle ouverture remplace l'ancienne (EtchDroid lit l'en-tête, puis écrit, puis vérifie) :
-            // on arrête l'ancien décodeur avant d'en créer un autre
-            previous?.let { old ->
-                old.stopped = true
-                runCatching { old.write.closeWithError("Superseded") }
-                runCatching { old.thread?.join(10_000) }
-                System.gc()
-            }
             try {
                 ParcelFileDescriptor.AutoCloseOutputStream(write).use { out ->
                     val buf = ByteArray(1 shl 20)
@@ -133,7 +124,6 @@ class ImageProvider : ContentProvider() {
                 Log.w(TAG, "Serving the image failed", e)
                 runCatching { write.closeWithError(e.message ?: e.javaClass.simpleName) }
             } finally {
-                synchronized(lock) { if (running === job) running = null }
             }
         }, "Zyper image stream")
         job.thread!!.start()
