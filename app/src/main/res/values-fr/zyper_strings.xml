@@ -111,4 +111,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Réglages de stockage</string>
     <string name="zy_safe_remove_held">La carte est écrite et vidée, et l\'appli garde le lecteur pour que le téléphone ne la remonte pas. Vous pouvez la retirer maintenant.</string>
+    <string name="zy_update_available">Mise à jour disponible : version %1$s</string>
+    <string name="zy_update_btn">Mettre à jour l\'appli</string>
+    <string name="zy_update_failed">Échec de la mise à jour : %1$s</string>
+    <string name="zy_prerelease_option">Afficher les pré-versions</string>
+    <string name="zy_prerelease_on">Les versions candidates sont aussi proposées : plus récentes, mais moins testées.</string>
+    <string name="zy_prerelease_off">Versions stables uniquement.</string>
 </resources>

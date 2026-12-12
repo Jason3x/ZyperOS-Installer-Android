@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Ustawienia pamięci</string>
     <string name="zy_safe_remove_held">Karta jest zapisana, a aplikacja trzyma czytnik, więc telefon nie zamontuje jej ponownie. Możesz ją teraz wyjąć.</string>
+    <string name="zy_update_available">Dostępna aktualizacja: wersja %1$s</string>
+    <string name="zy_update_btn">Zaktualizuj aplikację</string>
+    <string name="zy_update_failed">Aktualizacja nie powiodła się: %1$s</string>
+    <string name="zy_prerelease_option">Pokaż wersje przedpremierowe</string>
+    <string name="zy_prerelease_on">Proponowane są też wersje kandydujące: nowsze, ale mniej przetestowane.</string>
+    <string name="zy_prerelease_off">Tylko wersje stabilne.</string>
 </resources>

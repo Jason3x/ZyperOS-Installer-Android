@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Opslaginstellingen</string>
     <string name="zy_safe_remove_held">De kaart is geschreven en leeggemaakt en de app houdt de lezer vast zodat de telefoon hem niet opnieuw koppelt. U kunt de kaart nu verwijderen.</string>
+    <string name="zy_update_available">Update beschikbaar: versie %1$s</string>
+    <string name="zy_update_btn">App bijwerken</string>
+    <string name="zy_update_failed">Bijwerken mislukt: %1$s</string>
+    <string name="zy_prerelease_option">Voorlopige versies tonen</string>
+    <string name="zy_prerelease_on">Release candidates worden ook aangeboden: nieuwer, maar minder getest.</string>
+    <string name="zy_prerelease_off">Alleen stabiele versies.</string>
 </resources>

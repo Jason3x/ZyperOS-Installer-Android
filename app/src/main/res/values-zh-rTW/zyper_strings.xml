@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">確定</string>
     <string name="zy_safe_remove_storage">儲存空間設定</string>
     <string name="zy_safe_remove_held">卡已寫入完成，應用程式會佔用讀卡機，手機不會再次掛載。現在可以取出記憶卡。</string>
+    <string name="zy_update_available">有可用更新：版本 %1$s</string>
+    <string name="zy_update_btn">更新應用程式</string>
+    <string name="zy_update_failed">更新失敗：%1$s</string>
+    <string name="zy_prerelease_option">顯示預發行版本</string>
+    <string name="zy_prerelease_on">也提供候選版本：較新，但測試較少。</string>
+    <string name="zy_prerelease_off">僅穩定版本。</string>
 </resources>

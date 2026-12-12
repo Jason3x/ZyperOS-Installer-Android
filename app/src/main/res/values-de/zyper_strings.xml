@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Speichereinstellungen</string>
     <string name="zy_safe_remove_held">Die Karte ist geschrieben, und die App hält das Lesegerät, damit das Telefon sie nicht erneut einbindet. Sie können die Karte jetzt entfernen.</string>
+    <string name="zy_update_available">Update verfügbar: Version %1$s</string>
+    <string name="zy_update_btn">App aktualisieren</string>
+    <string name="zy_update_failed">Update fehlgeschlagen: %1$s</string>
+    <string name="zy_prerelease_option">Vorabversionen anzeigen</string>
+    <string name="zy_prerelease_on">Release Candidates werden auch angeboten: neuer, aber weniger getestet.</string>
+    <string name="zy_prerelease_off">Nur stabile Versionen.</string>
 </resources>

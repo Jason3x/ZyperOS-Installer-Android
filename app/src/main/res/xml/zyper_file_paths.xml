@@ -2,4 +2,6 @@
 <paths>
     <!-- cacheDir/zyper/images/ : images décompressées prêtes à être écrites -->
     <cache-path name="zyper_images" path="zyper/images/" />
+    <!-- cacheDir/zyper/update/ : nouvelle version de l'appli à installer -->
+    <cache-path name="zyper_update" path="zyper/update/" />
 </paths>

@@ -116,10 +116,14 @@ object ImageRepository {
 
     /**
      * La release la plus récente qui contient une image pour [handheld] (ou n'importe quelle image
-     * ZyperOS si null), pré-versions comprises : ZyperOS publie ses nouvelles versions en « release
-     * candidate » avant de les marquer stables, et /releases/latest les ignore. Même logique que R36S Installer.
+     * ZyperOS si null). Pré-versions (« release candidates ») seulement si [includePrereleases] :
+     * sinon, versions stables uniquement, comme l'installeur PC.
      */
-    suspend fun fetchLatestRelease(context: Context, handheld: Handheld? = null): ReleaseInfo = withContext(Dispatchers.IO) {
+    suspend fun fetchLatestRelease(
+        context: Context,
+        handheld: Handheld? = null,
+        includePrereleases: Boolean = ZyperOptions.includePrereleases,
+    ): ReleaseInfo = withContext(Dispatchers.IO) {
         val conn = open(
             "https://api.github.com/repos/${ZyperConfig.RELEASES_OWNER}/" +
                     "${ZyperConfig.RELEASES_REPO}/releases?per_page=30"
@@ -131,6 +135,7 @@ object ImageRepository {
             for (i in 0 until list.length()) {
                 val json = list.getJSONObject(i)
                 if (json.optBoolean("draft")) continue
+                if (json.optBoolean("prerelease") && !includePrereleases) continue
                 val arr = json.getJSONArray("assets")
                 val assets = List(arr.length()) { k ->
                     val a = arr.getJSONObject(k)

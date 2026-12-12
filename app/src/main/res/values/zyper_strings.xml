@@ -111,4 +111,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Storage settings</string>
     <string name="zy_safe_remove_held">The card is written and flushed, and the app keeps the reader so the phone does not mount it again. You can remove the card now.</string>
+    <string name="zy_update_available">Update available: version %1$s</string>
+    <string name="zy_update_btn">Update the app</string>
+    <string name="zy_update_failed">Update failed: %1$s</string>
+    <string name="zy_prerelease_option">Show pre-releases</string>
+    <string name="zy_prerelease_on">Release candidates are offered too: newer, but less tested.</string>
+    <string name="zy_prerelease_off">Stable versions only.</string>
 </resources>

@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Impostazioni archiviazione</string>
     <string name="zy_safe_remove_held">La scheda è scritta e svuotata, e l\'app tiene il lettore così il telefono non la rimonta. Ora puoi rimuoverla.</string>
+    <string name="zy_update_available">Aggiornamento disponibile: versione %1$s</string>
+    <string name="zy_update_btn">Aggiorna l\'app</string>
+    <string name="zy_update_failed">Aggiornamento non riuscito: %1$s</string>
+    <string name="zy_prerelease_option">Mostra le pre-release</string>
+    <string name="zy_prerelease_on">Vengono proposte anche le release candidate: più recenti, ma meno testate.</string>
+    <string name="zy_prerelease_off">Solo versioni stabili.</string>
 </resources>

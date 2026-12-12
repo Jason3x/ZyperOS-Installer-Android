@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">Налаштування сховища</string>
     <string name="zy_safe_remove_held">Картку записано, а застосунок утримує пристрій читання, щоб телефон не змонтував її знову. Тепер картку можна дістати.</string>
+    <string name="zy_update_available">Доступне оновлення: версія %1$s</string>
+    <string name="zy_update_btn">Оновити застосунок</string>
+    <string name="zy_update_failed">Помилка оновлення: %1$s</string>
+    <string name="zy_prerelease_option">Показувати попередні версії</string>
+    <string name="zy_prerelease_on">Пропонуються й реліз-кандидати: новіші, але менш перевірені.</string>
+    <string name="zy_prerelease_off">Лише стабільні версії.</string>
 </resources>

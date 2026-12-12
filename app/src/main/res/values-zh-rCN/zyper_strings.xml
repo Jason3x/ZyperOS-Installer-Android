@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">确定</string>
     <string name="zy_safe_remove_storage">存储设置</string>
     <string name="zy_safe_remove_held">卡已写入完成，应用会占用读卡器，手机不会再次挂载。现在可以取出存储卡。</string>
+    <string name="zy_update_available">有可用更新：版本 %1$s</string>
+    <string name="zy_update_btn">更新应用</string>
+    <string name="zy_update_failed">更新失败：%1$s</string>
+    <string name="zy_prerelease_option">显示预发布版本</string>
+    <string name="zy_prerelease_on">也提供候选版本：更新，但测试较少。</string>
+    <string name="zy_prerelease_off">仅稳定版本。</string>
 </resources>

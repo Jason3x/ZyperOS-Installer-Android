@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">OK</string>
     <string name="zy_safe_remove_storage">ストレージ設定</string>
     <string name="zy_safe_remove_held">カードの書き込みは完了しています。スマホが再マウントしないよう、アプリがリーダーを保持しています。今すぐ取り外せます。</string>
+    <string name="zy_update_available">アップデートがあります：バージョン %1$s</string>
+    <string name="zy_update_btn">アプリを更新</string>
+    <string name="zy_update_failed">更新に失敗しました：%1$s</string>
+    <string name="zy_prerelease_option">プレリリースを表示</string>
+    <string name="zy_prerelease_on">リリース候補版も表示します。新しいですが、テストは不十分です。</string>
+    <string name="zy_prerelease_off">安定版のみ。</string>
 </resources>

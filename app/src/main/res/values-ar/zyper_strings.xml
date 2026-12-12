@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">حسنًا</string>
     <string name="zy_safe_remove_storage">إعدادات التخزين</string>
     <string name="zy_safe_remove_held">تمت كتابة البطاقة وتفريغها، ويحتفظ التطبيق بالقارئ كي لا يعيد الهاتف تركيبها. يمكنك إزالتها الآن.</string>
+    <string name="zy_update_available">تحديث متوفر: الإصدار %1$s</string>
+    <string name="zy_update_btn">تحديث التطبيق</string>
+    <string name="zy_update_failed">فشل التحديث: %1$s</string>
+    <string name="zy_prerelease_option">عرض الإصدارات التجريبية</string>
+    <string name="zy_prerelease_on">تُعرض أيضًا الإصدارات المرشحة: أحدث، لكنها أقل اختبارًا.</string>
+    <string name="zy_prerelease_off">الإصدارات المستقرة فقط.</string>
 </resources>

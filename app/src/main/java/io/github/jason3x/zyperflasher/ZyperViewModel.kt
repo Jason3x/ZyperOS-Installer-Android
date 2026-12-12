@@ -27,8 +27,14 @@ data class UiState(
     val postFlash: Boolean = false,
     /** true : les fichiers fermés ont déjà été mis dans l'image avant l'écriture (rien à faire après le flash). */
     val closedInjected: Boolean = false,
+    /** Nouvelle version de l'appli disponible sur GitHub */
+    val appUpdate: AppUpdater.Update? = null,
+    /** Téléchargement de la mise à jour : -1 = inactif, sinon octets reçus */
+    val appUpdateDone: Long = -1,
     /** Relire la carte après l'écriture (EtchDroid) : plus long mais détecte une carte ou un lecteur défaillant. */
     val verify: Boolean = true,
+    /** Proposer aussi les pré-versions de ZyperOS (sinon versions stables seulement). */
+    val prereleases: Boolean = false,
     /** Écran R36S choisi avant l'écriture : la ligne zy_panel= est écrite dans l'image elle-même (null = ne rien changer). */
     val preBoard: R36sBoard? = null,
     /** true si la partition contient les panels de la famille RK3326 (R36S / Pixel 2) : ce n'est donc pas un TrimUI. */
@@ -76,6 +82,36 @@ class ZyperViewModel(app: Application) : AndroidViewModel(app) {
         _state.update {
             it.copy(stage = null, fetching = false, patching = false, scanning = false, closedBusy = false,
                 error = e.message ?: e.toString())
+        }
+    }
+
+    private val prefs = app.getSharedPreferences("zyper_ui", android.content.Context.MODE_PRIVATE)
+
+    init {
+        prefs.getBoolean("prereleases", false).let { on ->
+            ZyperOptions.includePrereleases = on
+            _state.update { it.copy(prereleases = on) }
+        }
+        viewModelScope.launch {
+            val u = try { AppUpdater.check(app) } catch (_: Exception) { null }
+            if (u != null) _state.update { it.copy(appUpdate = u) }
+        }
+    }
+
+    /** Télécharge la nouvelle version et ouvre l'installeur d'Android. */
+    fun updateApp() {
+        val u = _state.value.appUpdate ?: return
+        if (_state.value.appUpdateDone >= 0) return
+        val app = getApplication<Application>()
+        _state.update { it.copy(appUpdateDone = 0, error = null) }
+        viewModelScope.launch {
+            try {
+                val apk = AppUpdater.download(app, u) { done, _ -> _state.update { it.copy(appUpdateDone = done) } }
+                AppUpdater.install(app, apk)
+                _state.update { it.copy(appUpdateDone = -1) }
+            } catch (e: Exception) {
+                _state.update { it.copy(appUpdateDone = -1, error = app.getString(R.string.zy_update_failed, e.message ?: e.toString())) }
+            }
         }
     }
 
@@ -155,6 +191,12 @@ class ZyperViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setVerify(on: Boolean) = _state.update { it.copy(verify = on) }
+
+    fun setPrereleases(on: Boolean) {
+        ZyperOptions.includePrereleases = on
+        runCatching { prefs.edit().putBoolean("prereleases", on).apply() }
+        _state.update { it.copy(prereleases = on) }
+    }
 
     fun setPostFlash(v: Boolean) = _state.update {
         it.copy(postFlash = v && !it.closedInjected && (it.cardConsole ?: it.handheld)?.needsClosedFiles == true)

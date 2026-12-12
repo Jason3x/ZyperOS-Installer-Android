@@ -216,6 +216,22 @@ class ZyperHomeActivity : ComponentActivity() {
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
+                    s.appUpdate?.let { u ->
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .background(Brand.Cream, RoundedCornerShape(24.dp))
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Body(stringResource(R.string.zy_update_available, u.version))
+                            if (s.appUpdateDone >= 0) {
+                                Progress(s.appUpdateDone, u.size)
+                            } else {
+                                PrimaryButton(stringResource(R.string.zy_update_btn), Icons.Filled.Download) { vm.updateApp() }
+                            }
+                        }
+                    }
                     InstallTab(s)
                     AfterSection(s, open) { open = !open }
 
@@ -462,6 +478,20 @@ class ZyperHomeActivity : ComponentActivity() {
                 )
                 Spacer(Modifier.width(8.dp))
                 Switch(checked = s.verify, onCheckedChange = { vm.setVerify(it) }, enabled = !busy)
+            }
+            if (s.mode != InstallMode.IMAGE_FILE) Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        stringResource(R.string.zy_prerelease_option), color = Brand.Charcoal,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        stringResource(if (s.prereleases) R.string.zy_prerelease_on else R.string.zy_prerelease_off),
+                        color = Brand.Charcoal.copy(alpha = 0.65f), style = MaterialTheme.typography.bodySmall
+                    )
+                }
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = s.prereleases, onCheckedChange = { vm.setPrereleases(it) }, enabled = !busy)
             }
             when (s.mode) {
                 InstallMode.ERASE_INSTALL, InstallMode.UPDATE_CARD -> PrimaryButton(

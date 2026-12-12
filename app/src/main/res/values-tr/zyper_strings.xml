@@ -92,4 +92,10 @@
     <string name="zy_safe_remove_ok">Tamam</string>
     <string name="zy_safe_remove_storage">Depolama ayarları</string>
     <string name="zy_safe_remove_held">Kart yazıldı ve boşaltıldı; telefon yeniden bağlamasın diye uygulama okuyucuyu tutuyor. Kartı şimdi çıkarabilirsiniz.</string>
+    <string name="zy_update_available">Güncelleme mevcut: sürüm %1$s</string>
+    <string name="zy_update_btn">Uygulamayı güncelle</string>
+    <string name="zy_update_failed">Güncelleme başarısız: %1$s</string>
+    <string name="zy_prerelease_option">Ön sürümleri göster</string>
+    <string name="zy_prerelease_on">Sürüm adayları da sunulur: daha yeni ama daha az test edilmiş.</string>
+    <string name="zy_prerelease_off">Yalnızca kararlı sürümler.</string>
 </resources>
