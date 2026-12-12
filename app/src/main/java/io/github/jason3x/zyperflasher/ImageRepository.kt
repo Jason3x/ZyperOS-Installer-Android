@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import eu.depau.etchdroid.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import org.tukaani.xz.XZInputStream
 import java.io.BufferedInputStream
@@ -23,7 +24,7 @@ import java.util.zip.GZIPInputStream
 
 data class ReleaseAsset(val name: String, val url: String, val size: Long)
 
-data class ReleaseInfo(val tag: String, val assets: List<ReleaseAsset>) {
+data class ReleaseInfo(val tag: String, val assets: List<ReleaseAsset>, val prerelease: Boolean = false) {
     /** Image de la console : ZyperOS-v<version>-<id>.img.xz (ex. ZyperOS-v1.1.1-r36s.img.xz). */
     fun imageFor(handheld: Handheld): ReleaseAsset? {
         val re = Regex("ZyperOS-v[^/]*-" + Regex.escape(handheld.id) + "\\.img\\.xz")
@@ -113,21 +114,37 @@ object ImageRepository {
         File(workDir(context), "dl").mkdirs()
     }
 
-    suspend fun fetchLatestRelease(context: Context): ReleaseInfo = withContext(Dispatchers.IO) {
+    /**
+     * La release la plus récente qui contient une image pour [handheld] (ou n'importe quelle image
+     * ZyperOS si null), pré-versions comprises : ZyperOS publie ses nouvelles versions en « release
+     * candidate » avant de les marquer stables, et /releases/latest les ignore. Même logique que R36S Installer.
+     */
+    suspend fun fetchLatestRelease(context: Context, handheld: Handheld? = null): ReleaseInfo = withContext(Dispatchers.IO) {
         val conn = open(
             "https://api.github.com/repos/${ZyperConfig.RELEASES_OWNER}/" +
-                    "${ZyperConfig.RELEASES_REPO}/releases/latest"
+                    "${ZyperConfig.RELEASES_REPO}/releases?per_page=30"
         )
         conn.setRequestProperty("Accept", "application/vnd.github+json")
         try {
             if (conn.responseCode != 200) throw IOException(context.getString(R.string.zy_err_github_http, conn.responseCode))
-            val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
-            val arr = json.getJSONArray("assets")
-            val assets = List(arr.length()) { i ->
-                val a = arr.getJSONObject(i)
-                ReleaseAsset(a.getString("name"), a.getString("browser_download_url"), a.getLong("size"))
+            val list = JSONArray(conn.inputStream.bufferedReader().use { it.readText() })
+            for (i in 0 until list.length()) {
+                val json = list.getJSONObject(i)
+                if (json.optBoolean("draft")) continue
+                val arr = json.getJSONArray("assets")
+                val assets = List(arr.length()) { k ->
+                    val a = arr.getJSONObject(k)
+                    ReleaseAsset(a.getString("name"), a.getString("browser_download_url"), a.getLong("size"))
+                }
+                val r = ReleaseInfo(json.optString("tag_name", "?"), assets, json.optBoolean("prerelease"))
+                val ok = if (handheld != null) r.imageFor(handheld) != null
+                         else assets.any { it.name.startsWith("ZyperOS-v") && it.name.endsWith(".img.xz") }
+                if (ok) return@withContext r
             }
-            ReleaseInfo(json.optString("tag_name", "?"), assets)
+            throw IOException(
+                if (handheld != null) context.getString(R.string.zy_err_no_image, handheld.displayName)
+                else context.getString(R.string.zy_err_github_http, 404)
+            )
         } finally {
             conn.disconnect()
         }

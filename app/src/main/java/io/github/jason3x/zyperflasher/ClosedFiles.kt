@@ -22,7 +22,7 @@ object ClosedFiles {
     private const val MAX_BYTES = 16L shl 20
 
     suspend fun fetchList(context: Context, handheld: Handheld): List<ClosedFile> = withContext(Dispatchers.IO) {
-        val release = ImageRepository.fetchLatestRelease(context)
+        val release = ImageRepository.fetchLatestRelease(context, handheld)
         val manifest = release.assets.firstOrNull { it.name == "ZyperOS-${handheld.id}-system.txt" }
             ?: throw IOException(context.getString(R.string.zy_err_no_manifest, handheld.displayName))
         val text = String(ImageRepository.fetchBytes(manifest.url, 1L shl 20), Charsets.UTF_8)

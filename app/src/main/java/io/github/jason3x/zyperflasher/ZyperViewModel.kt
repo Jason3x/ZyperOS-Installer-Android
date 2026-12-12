@@ -168,7 +168,7 @@ class ZyperViewModel(app: Application) : AndroidViewModel(app) {
         _state.update { it.copy(error = null, prepared = null, fetching = true, stage = null, done = 0, total = -1, autoLaunch = false, closedInjected = false) }
         viewModelScope.launch {
             try {
-                val release = ImageRepository.fetchLatestRelease(app)
+                val release = ImageRepository.fetchLatestRelease(app, h)
                 val asset = release.imageFor(h)
                     ?: throw IOException(app.getString(R.string.zy_err_no_image, h.displayName))
                 _state.update { it.copy(fetching = false, stage = Stage.DOWNLOAD, total = asset.size) }
